@@ -1,0 +1,31 @@
+# WordPress core and secrets
+wp-config.php
+wp-config-*.php
+.htaccess
+*.log
+.env
+
+# Content, caches and backups
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/updraft/
+wp-content/ai1wm-backups/
+wp-content/backups/
+wp-content/debug.log
+
+# Third-party plugins and themes (reinstall from WordPress.org / vendor)
+wp-content/plugins/*
+!wp-content/plugins/birunix-ai-chat/
+!wp-content/plugins/birunix-assistant/
+!wp-content/plugins/birunix-performance/
+!wp-content/plugins/birunix-site-tweaks/
+wp-content/themes/twenty*
+wp-content/themes/ipsum/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
