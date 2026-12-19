@@ -1,0 +1,33 @@
+/* Birunix AI Chat — styled to match the site's dark design (panel #0e1422, ink #f2f5fb, accent sky blue). */
+.bxc-root{--bxc-bg:#070a12;--bxc-panel:#0e1422;--bxc-panel2:#121b2e;--bxc-ink:#f2f5fb;--bxc-muted:#a4b0c6;--bxc-line:rgba(255,255,255,.13);position:fixed;right:20px;bottom:20px;z-index:99999;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;color:var(--bxc-ink)}
+.bxc-bubble{width:58px;height:58px;border-radius:50%;border:1px solid var(--bxc-line);cursor:pointer;background:var(--bxc-panel);color:var(--bxc-accent,#6aa7ff);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 4px rgba(106,167,255,.12);transition:transform .15s,box-shadow .15s}
+.bxc-bubble:hover{transform:scale(1.06);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px rgba(106,167,255,.2)}
+.bxc-bubble:focus-visible,.bxc-send:focus-visible,.bxc-close:focus-visible{outline:2px solid var(--bxc-accent,#6aa7ff);outline-offset:2px}
+.bxc-panel{position:absolute;right:0;bottom:72px;width:370px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 110px);background:var(--bxc-panel);color:var(--bxc-ink);border:1px solid var(--bxc-line);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden}
+.bxc-open .bxc-panel{display:flex}
+.bxc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--bxc-panel2);border-bottom:1px solid var(--bxc-line);color:var(--bxc-ink)}
+.bxc-title{flex:1;display:flex;flex-direction:column;font-weight:700}
+.bxc-title span{font-size:12px;font-weight:500;color:var(--bxc-muted)}
+.bxc-head-wa{font-size:12px;color:#04070f!important;background:#25D366;padding:5px 11px;border-radius:999px;font-weight:600;text-decoration:none!important}
+.bxc-close{background:none;border:0;color:var(--bxc-muted);font-size:24px;line-height:1;cursor:pointer;padding:0 4px}
+.bxc-close:hover{color:var(--bxc-ink)}
+.bxc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bxc-bg);overscroll-behavior:contain}
+.bxc-msg{max-width:85%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.bxc-msg a{color:inherit;text-decoration:underline}
+.bxc-user{align-self:flex-end;background:var(--bxc-accent,#6aa7ff);color:#04070f;border-bottom-right-radius:4px}
+.bxc-model{align-self:flex-start;background:var(--bxc-panel2);border:1px solid var(--bxc-line);border-bottom-left-radius:4px}
+.bxc-typing{opacity:.6}
+.bxc-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bxc-line);background:var(--bxc-panel)}
+.bxc-root .bxc-form textarea{flex:1;box-shadow:none!important;outline:none!important;border-width:1px!important;resize:none;border:1px solid var(--bxc-line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--bxc-ink);background:var(--bxc-bg);min-height:42px;max-height:100px}
+.bxc-root .bxc-form textarea::placeholder{color:var(--bxc-muted)}
+.bxc-root .bxc-form textarea:focus{outline:none!important;border:1px solid var(--bxc-accent,#6aa7ff)!important;box-shadow:0 0 0 3px rgba(106,167,255,.18)!important}
+.bxc-root .bxc-send{border:0;border-radius:12px;padding:0 16px;background:var(--bxc-accent,#6aa7ff);color:#04070f;font-weight:700;cursor:pointer}
+@media (max-width:480px){.bxc-root{right:12px;bottom:12px}.bxc-panel{height:72vh;bottom:68px}}
+/* keep the bubble from covering the footer's last row */
+body:has(.bxc-root) .elementor-location-footer{padding-bottom:84px}
+
+/* WhatsApp shortcode button */
+.bxc-wa-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 20px;border-radius:999px;background:#25D366;color:#fff!important;font-weight:600;text-decoration:none!important;transition:filter .15s}
+.bxc-wa-btn:hover{filter:brightness(.93)}
+/* on phones the site's mini robot is pinned bottom-right too: lift it above the chat button */
+@media (max-width:900px){body:has(.bxc-root) .bxc .stagecol{bottom:88px!important}}
